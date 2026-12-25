@@ -1,0 +1,22 @@
+{
+  "models": [
+    {
+      "name": "CBA-DiffU s7",
+      "type": "Diffusion",
+      "weights": "checkpoints/cba_diffu_s7.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "CBA-DiffU s42",
+      "type": "Diffusion",
+      "weights": "checkpoints/cba_diffu_s42.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "CBA-DiffU s123",
+      "type": "Diffusion",
+      "weights": "checkpoints/cba_diffu_s123.pth",
+      "timesteps": 500
+    }
+  ]
+}

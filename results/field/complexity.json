@@ -1,0 +1,10 @@
+{
+  "parameters": 9603861,
+  "trainable_parameters": 9603861,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "flops_one_denoiser_forward": 3800528736,
+  "flops_per_500_step_sample": 1900264368000,
+  "peak_gpu_bytes_inference_500step_batch1": 58170368,
+  "peak_gpu_bytes_train_step_batch16": 459769856,
+  "model_state_bytes": 38415444
+}

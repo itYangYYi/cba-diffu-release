@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "name": "DiffusionUNet (no skips, no CBAM)",
+      "type": "DiffusionUNet",
+      "weights": "checkpoints/diffusion_unet_s42.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "UNet++ denoiser, no CBAM (s42)",
+      "type": "DiffusionNoCBAM",
+      "weights": "checkpoints/cba_nocbam_s42.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "UNet++ denoiser, no CBAM (s7)",
+      "type": "DiffusionNoCBAM",
+      "weights": "checkpoints/cba_nocbam_s7.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "UNet++ denoiser, no CBAM (s123)",
+      "type": "DiffusionNoCBAM",
+      "weights": "checkpoints/cba_nocbam_s123.pth",
+      "timesteps": 500
+    }
+  ]
+}

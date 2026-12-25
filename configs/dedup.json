@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "name": "UNet++ dedup s42",
+      "type": "UNet++",
+      "weights": "checkpoints/unetpp_dedup_s42.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "UNet++ s42 (original split)",
+      "type": "UNet++",
+      "weights": "checkpoints/unetpp_s42.pth",
+      "timesteps": 500
+    }
+  ]
+}

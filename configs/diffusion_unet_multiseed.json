@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "name": "DiffusionUNet s7",
+      "type": "DiffusionUNet",
+      "weights": "checkpoints/diffusion_unet_s7.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "DiffusionUNet s42",
+      "type": "DiffusionUNet",
+      "weights": "checkpoints/diffusion_unet_s42.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "DiffusionUNet s123",
+      "type": "DiffusionUNet",
+      "weights": "checkpoints/diffusion_unet_s123.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "DiffusionUNet s777",
+      "type": "DiffusionUNet",
+      "weights": "checkpoints/diffusion_unet_s777.pth",
+      "timesteps": 500
+    },
+    {
+      "name": "DiffusionUNet s2024",
+      "type": "DiffusionUNet",
+      "weights": "checkpoints/diffusion_unet_s2024.pth",
+      "timesteps": 500
+    }
+  ]
+}

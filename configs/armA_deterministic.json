@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "name": "ResUNet18 s42",
+      "type": "ResUNet18",
+      "weights": "checkpoints/resunet18_s42.pth"
+    },
+    {
+      "name": "UNet++ s42",
+      "type": "UNet++",
+      "weights": "checkpoints/unetpp_s42.pth"
+    },
+    {
+      "name": "UNet s42",
+      "type": "UNet",
+      "weights": "checkpoints/unet_s42.pth"
+    },
+    {
+      "name": "UNet++CBAM s42",
+      "type": "UNet++_CBAM",
+      "weights": "checkpoints/unetpp_cbam_s42.pth"
+    },
+    {
+      "name": "ResUNet18 s7",
+      "type": "ResUNet18",
+      "weights": "checkpoints/resunet18_s7.pth"
+    },
+    {
+      "name": "UNet++ s7",
+      "type": "UNet++",
+      "weights": "checkpoints/unetpp_s7.pth"
+    },
+    {
+      "name": "UNet s7",
+      "type": "UNet",
+      "weights": "checkpoints/unet_s7.pth"
+    },
+    {
+      "name": "UNet++CBAM s7",
+      "type": "UNet++_CBAM",
+      "weights": "checkpoints/unetpp_cbam_s7.pth"
+    },
+    {
+      "name": "ResUNet18 s123",
+      "type": "ResUNet18",
+      "weights": "checkpoints/resunet18_s123.pth"
+    },
+    {
+      "name": "UNet++ s123",
+      "type": "UNet++",
+      "weights": "checkpoints/unetpp_s123.pth"
+    },
+    {
+      "name": "UNet s123",
+      "type": "UNet",
+      "weights": "checkpoints/unet_s123.pth"
+    },
+    {
+      "name": "UNet++CBAM s123",
+      "type": "UNet++_CBAM",
+      "weights": "checkpoints/unetpp_cbam_s123.pth"
+    }
+  ]
+}

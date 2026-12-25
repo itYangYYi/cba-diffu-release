@@ -90,6 +90,23 @@ python scripts/internal/ablation_comprehensive_metrics.py \
 
 The numbers from this subset are not the published table values.
 
+### Reproducing the published per-sample results
+
+The per-sample CSVs in `results/formal/` were produced with
+`scripts/internal/evaluate_final_model.py`, which seeds each sample from
+`sha256(inference_seed, sample_name)` (default `--inference-seed 42`):
+
+```bash
+python scripts/internal/evaluate_final_model.py \
+    --name CBA-DiffU_seed42 --type Diffusion \
+    --weights checkpoints/cba_diffu_s42.pth \
+    --test-data data/test_data --output results/formal_check \
+    --timesteps 500 --inference-seed 42
+```
+
+On the three-sample `examples/frozen_subset/` this script reproduces the published
+per-sample RMSE to six decimals. The formal evaluation requires CUDA.
+
 Training:
 
 ```bash

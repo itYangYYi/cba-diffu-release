@@ -17,7 +17,10 @@ Every reported table and figure traces to a file in this repository.
 ## Per-model evaluation
 
 `results/formal/<model>/` contains `per_sample.csv` and `summary.csv` for the
-12 matched-protocol models evaluated on the frozen 5,000-sample test set.
+12 matched-protocol models evaluated on the frozen 5,000-sample test set
+(`data/test5000_frozen.tar.gz`). They are produced by
+`scripts/internal/evaluate_final_model.py` with the per-sample seed rule described in
+the README.
 
 ## Figures
 

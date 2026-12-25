@@ -37,7 +37,8 @@ under patents or patent applications of the authors.
 
 The synthetic corpus is regenerated from scripts; it is not shipped to keep the
 repository small. The frozen 5,000-sample test set is identified by
-`manifests/test5000.csv`. Data generation calls the external Occam2D v3.0 code, which
+`manifests/test5000.csv`, and a three-sample example subset is included in
+`examples/smoke_test/`. Data generation calls the external Occam2D v3.0 code, which
 is not redistributed here; see `docs/data_generation.md`.
 
 Field magnetotelluric data are subject to the data provider's permission and are not
@@ -61,6 +62,20 @@ python scripts/internal/ablation_comprehensive_metrics.py     --config configs/c
 
 Per-sample and summary CSVs in `results/` are the outputs of these commands. The
 mapping from manuscript tables and figures to files is in `docs/table_map.md`.
+
+### Quick check
+
+A three-sample subset is included in `examples/smoke_test/` to verify that the
+evaluation path runs end to end:
+
+```bash
+python scripts/internal/ablation_comprehensive_metrics.py \
+    --config configs/armB_diffusion.json \
+    --test_data examples/smoke_test --output results/smoke_check
+```
+
+The numbers from this subset are not the published table values; those use the full
+frozen 5,000-sample test set listed in `manifests/test5000.csv`.
 
 Training:
 

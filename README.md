@@ -35,11 +35,17 @@ under patents or patent applications of the authors.
 
 ## Data
 
-The synthetic corpus is regenerated from scripts; it is not shipped to keep the
-repository small. The frozen 5,000-sample test set is identified by
-`manifests/test5000.csv`, and a 54-sample recovered subset is included in
-`examples/recovered_a/` and `examples/recovered_b/`. Data generation calls the external Occam2D v3.0 code, which
-is not redistributed here; see `docs/data_generation.md`.
+The frozen 5,000-sample test set is included as `data/test5000_frozen.tar.gz` (35 MB;
+one directory per sample with `startup.iter` and `inversion/bothNN.iter`, matching
+`manifests/test5000.csv`). Extract it before evaluation:
+
+```bash
+tar -xzf data/test5000_frozen.tar.gz -C data/
+```
+
+The synthetic training corpus is regenerated from scripts and is not shipped. Data
+generation calls the external Occam2D v3.0 code, which is not redistributed here; see
+`docs/data_generation.md`.
 
 Field magnetotelluric data are subject to the data provider's permission and are not
 redistributed. Field RMS values and the sensitivity analyses are in `results/field/`
@@ -50,14 +56,22 @@ and described in `docs/field_data.md`.
 Run commands from the repository root.
 
 ```bash
+# after: tar -xzf data/test5000_frozen.tar.gz -C data/
+
 # deterministic baselines (Arm A)
-python scripts/internal/ablation_comprehensive_metrics.py     --config configs/armA_deterministic.json     --test_data <test_data_dir> --output results/armA_check
+python scripts/internal/ablation_comprehensive_metrics.py \
+    --config configs/armA_deterministic.json \
+    --test_data data/test_data --output results/armA_check
 
 # diffusion models (Arm B)
-python scripts/internal/ablation_comprehensive_metrics.py     --config configs/armB_diffusion.json     --test_data <test_data_dir> --output results/armB_check
+python scripts/internal/ablation_comprehensive_metrics.py \
+    --config configs/armB_diffusion.json \
+    --test_data data/test_data --output results/armB_check
 
 # CBAM ablation
-python scripts/internal/ablation_comprehensive_metrics.py     --config configs/cbam_ablation.json     --test_data <test_data_dir> --output results/cbam_check
+python scripts/internal/ablation_comprehensive_metrics.py \
+    --config configs/cbam_ablation.json \
+    --test_data data/test_data --output results/cbam_check
 ```
 
 Per-sample and summary CSVs in `results/` are the outputs of these commands. The
@@ -65,20 +79,16 @@ mapping from manuscript tables and figures to files is in `docs/table_map.md`.
 
 ### Quick check
 
-54 samples from the frozen generation are included under `examples/recovered_a/`
-(20 samples) and `examples/recovered_b/` (34 samples) to verify that the evaluation
-path runs end to end:
+A three-sample subset in the same format is included in `examples/frozen_subset/`
+to verify that the evaluation path runs end to end without extracting the full set:
 
 ```bash
 python scripts/internal/ablation_comprehensive_metrics.py \
     --config configs/armB_diffusion.json \
-    --test_data examples/recovered_b --output results/smoke_check
+    --test_data examples/frozen_subset --output results/smoke_check
 ```
 
-These samples are a recovered subset of the frozen generation (the full
-5,000-sample evaluation set is identified by `manifests/test5000.csv` and can be
-regenerated with `docs/data_generation.md`). The numbers from the subset are not the
-published table values.
+The numbers from this subset are not the published table values.
 
 Training:
 

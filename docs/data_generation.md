@@ -11,14 +11,23 @@ followed by 2-D inversion of the model responses.
 ## Steps
 
 1. `utils/generate_data/generate_training_data_3.py` generates random resistivity
-   models, calls the forward and inversion routines and writes paired
-   `input.npy` / `target.npy` samples.
+   models, calls the forward and inversion routines and writes one directory per
+   sample: `startup.iter` (the true model) and `inversion/bothNN.iter` (the final
+   Occam2D inversion).
 2. `utils/generate_data/run_occam2D_inversion.py` wraps the Occam2D inversion with the
    mesh and model templates used in the paper.
 3. `utils/generate_data/plot2DMT_iter.py` reads the Occam2D iteration, model and response
    files.
 
-The frozen 5,000-sample evaluation set is identified by `manifests/test5000.csv`.
+## Dataset format
+
+`utils/dataloader.py` builds each pair from the files: `startup.iter` is the target and
+the highest-numbered `inversion/bothNN.iter` is the input.
+
+The frozen 5,000-sample evaluation set is included as
+`data/test5000_frozen.tar.gz` with the layout `test_data/sample_XXXX/`
+(`startup.iter` + `inversion/bothNN.iter`), matching `manifests/test5000.csv`. A
+three-sample subset with the same layout is in `examples/frozen_subset/`.
 
 ## Notes
 
